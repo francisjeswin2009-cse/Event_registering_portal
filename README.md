@@ -1,2 +1,4 @@
 # Event_registering_portal
-A web-based platform designed to manage college events, workshops, seminars, and competitions. It allows organizers to create events and students to register online, check seat availability, and receive registration confirmations. The system helps manage participants, avoid over-registration, and make campus event management easier.
+UniSphere
+
+UniSphere is a student club and event platform where students can discover hackathons, workshops and campus clubs in one place. Users sign up, browse activities on the Explore and Calendar pages, and register their interest with a short form. Every registration is saved to a personal "My Pass" page that shows active passes, club memberships and past events. The project is built with plain HTML, CSS and JavaScript, with data stored in the browser for demonstration purposes.
