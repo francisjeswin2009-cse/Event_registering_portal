@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uni Sphere | Find your campus circle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section id="authScreen" class="auth-screen">
+      <div class="auth-brand"><div class="brand-mark large">U</div><h1>Uni<span>Sphere</span></h1><p>Discover. Participate. Belong.</p></div>
+      <div class="auth-card">
+        <p class="tagline">YOUR CAMPUS, ONE SPACE</p><h2 id="authTitle">Welcome back</h2>
+        <p class="auth-subtitle" id="authSubtitle">Sign in to explore campus life.</p>
+        <form id="authForm">
+          <div id="nameField" class="auth-field" hidden><label for="authName">Full name</label><input id="authName" type="text" placeholder="Your full name"></div>
+          <label for="authUser">User ID</label><input id="authUser" type="text" placeholder="Enter your user ID" required autocomplete="username">
+          <label for="authPassword">Password</label><input id="authPassword" type="password" placeholder="Enter your password" required autocomplete="current-password" minlength="4">
+          <button class="button button-primary auth-submit" id="authSubmit" type="submit">Sign in →</button>
+          <p id="authMessage" class="form-message" role="status"></p>
+        </form>
+        <p class="auth-switch" id="authSwitch">New to UniSphere? <button type="button" onclick="toggleAuth()">Create an account</button></p>
+        <p class="demo-note">Demo interface: account details are stored only in this browser.</p>
+      </div>
+    </section>
+    <div id="appShell" hidden>
+
+    <!-- Top navigation -->
+    <header class="header">
+        <a class="logo" href="#" onclick="showPage('explore');return false;"><span class="brand-mark">U</span> Uni<span>Sphere</span></a>
+        <nav class="main-nav">
+            <button class="nav-link active" data-page="explore" onclick="showPage('explore')">Explore</button>
+            <button class="nav-link" data-page="calendar" onclick="showPage('calendar')">Calendar</button>
+            <button class="nav-link" data-page="pass" onclick="showPage('pass')">My Pass</button>
+            <button class="nav-button" onclick="showPage('register')">Join now</button>
+            <button class="account-button" onclick="logout()">Sign out</button>
+        </nav>
+    </header>
+
+    <!-- Welcome section -->
+    <section class="hero page-view" id="home">
+        <div class="hero-text">
+            <p class="tagline">MEET PEOPLE. LEARN. TAKE PART.</p>
+            <h1>Your campus life<br>starts <span>here.</span></h1>
+            <p class="hero-description">Find exciting hackathons, student events and clubs. One simple place to discover what is happening on campus.</p>
+            <a class="button button-primary" href="#explore">Explore activities <span>→</span></a>
+        </div>
+        <div class="hero-note">
+            <div class="hero-note-icon">✦</div>
+            <h3>Try something new.</h3>
+            <p>Your next idea, teammate or favourite activity could be one click away.</p>
+            <div class="hero-note-bottom"><span>01</span> DISCOVER YOUR CAMPUS</div>
+        </div>
+    </section>
+
+    <!-- Small highlights -->
+    <section class="highlights page-view" id="highlights">
+        <div><strong>03</strong><span>Featured hackathons</span></div>
+        <div><strong>03</strong><span>Upcoming events</span></div>
+        <div><strong>03</strong><span>Student clubs</span></div>
+        <div><strong>100%</strong><span>Campus energy</span></div>
+    </section>
+
+    <!-- Explore: hackathons, events and clubs -->
+    <div id="explore" class="page-view">
+    <!-- Hackathon section -->
+    <section class="section" id="hackathons">
+        <div class="section-heading">
+            <div>
+                <p class="tagline">BUILD. COMPETE. WIN.</p>
+                <h2>Featured <span>hackathons</span></h2>
+                <p class="section-description">Team up, solve problems and turn your ideas into something real.</p>
+            </div>
+            <span class="section-number"></span>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card">
+                <img src="pics/google-cloud-hackathons.jpeg" alt="Google Cloud Hackathons event banner">
+                <div class="feature-content">
+                    <span class="label label-blue">HACKATHON</span>
+                    <h3>Google Cloud Hackathon</h3>
+                    <p>Build a useful project, work with a team and explore cloud technology.</p>
+                    <div class="card-bottom"><span>📅 12 December · 9:00 AM</span><button onclick="chooseActivity('Google Cloud Hackathon')">Register interest →</button></div>
+                </div>
+            </article>
+
+            <article class="feature-card">
+                <img src="pics/hackx.jpeg" alt="Students collaborating during a coding hackathon" onerror="this.src='pics/google-cloud-hackathons.jpeg'">
+                <div class="feature-content">
+                    <span class="label label-blue">HACKATHON</span>
+                    <h3>Meta X Scaler Hackathon</h3>
+                    <p>A friendly team challenge for students who want to create and present a new idea.</p>
+                    <div class="card-bottom"><span>📅 18 December · 10:00 AM</span><button onclick="chooseActivity('Meta X Scaler Hackathon')">Register interest →</button></div>
+                </div>
+            </article>
+
+            <article class="feature-card">
+                <img src="pics/nvidia-hackathon.png" alt="NVIDIA Hackathon banner">
+                <div class="feature-content">
+                    <span class="label label-blue">HACKATHON</span>
+                    <h3>NVIDIA Hackathon</h3>
+                    <p>Use public datasets to answer real campus and community questions.</p>
+                    <div class="card-bottom"><span>📅 22 December · 9:30 AM</span><button onclick="chooseActivity('NVIDIA Hackathon')">Register interest →</button></div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Events section -->
+    <section class="section events-section" id="events">
+        <div class="section-heading">
+            <div>
+                <p class="tagline">LEARN SOMETHING NEW</p>
+                <h2>Upcoming <span>events</span></h2>
+                <p class="section-description">Short sessions, practical workshops and new skills to take away.</p>
+            </div>
+            <span class="section-number"></span>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card event-card">
+                <img src="pics/microsoft-ai-seminar.jpeg" alt="Get AI-ready with Microsoft seminar banner">
+                <div class="feature-content">
+                    <span class="label label-gold">SEMINAR</span>
+                    <h3>Get AI-Ready with Microsoft</h3>
+                    <p>An introduction to AI tools and ways students can use them for learning and projects.</p>
+                    <div class="card-bottom"><span>📅 05 December · 2:00 PM</span><button onclick="chooseActivity('Get AI-Ready with Microsoft')">Save my seat →</button></div>
+                </div>
+            </article>
+
+            <article class="feature-card event-card">
+                <img src="pics/aws-workshop.jpeg" alt="AWS workshops banner">
+                <div class="feature-content">
+                    <span class="label label-gold">WORKSHOP</span>
+                    <h3>AWS Cloud Starter Workshop</h3>
+                    <p>Explore cloud basics and learn how cloud services can support your projects.</p>
+                    <div class="card-bottom"><span>📅 09 December · 11:00 AM</span><button onclick="chooseActivity('AWS Cloud Starter Workshop')">Save my seat →</button></div>
+                </div>
+            </article>
+
+            <article class="feature-card event-card">
+                <img src="pics/python-workshop.svg" alt="Python Starter Workshop banner">
+                <div class="feature-content">
+                    <span class="label label-gold">WORKSHOP</span>
+                    <h3>Python Workshop</h3>
+                    <p>Learn the basics of Python and build your first small program step by step.</p>
+                    <div class="card-bottom"><span>📅 11 December · 3:00 PM</span><button onclick="chooseActivity('Python Workshop')">Save my seat →</button></div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Clubs section -->
+    <section class="section" id="clubs">
+        <div class="section-heading">
+            <div>
+                <p class="tagline">FIND YOUR PEOPLE</p>
+                <h2>Student <span>clubs</span></h2>
+                <p class="section-description">Meet students who enjoy the same things you do.</p>
+            </div>
+            <span class="section-number"></span>
+        </div>
+
+        <div class="club-grid">
+            <article class="club-card">
+                <img src="pics/images.jpg" alt="Students presenting activities at a campus club fair" onerror="this.src='pics/google-cloud-hackathons.jpeg'">
+                <div class="club-content">
+                    <span class="label label-navy">TECHNICAL CLUB</span>
+                    <h3>Code Club</h3>
+                    <p>Learn coding, make small projects, share ideas and take part in tech activities.</p>
+                    <details>
+                        <summary>Club details</summary>
+                        <p><b>Activities:</b> Coding practice, beginner sessions and project meetups.</p>
+                        <p><b>Contact:</b> codeclub@campus.edu</p>
+                    </details>
+                    <button class="club-button" onclick="chooseActivity('Code Club Membership')">Join this club →</button>
+                </div>
+            </article>
+
+            <article class="club-card">
+                <img class="crop-top" src="pics/creative.jpeg" alt="LPU Spectra Youth Festival poster with music, theatre, literary, dance and fine arts categories">
+                <div class="club-content">
+                    <span class="label label-blue">CULTURAL CLUB</span>
+                    <h3>Creative Club</h3>
+                    <p>A space for music, dance, photography, art and student performances.</p>
+                    <details>
+                        <summary>Club details</summary>
+                        <p><b>Activities:</b> Music meetups, art sessions and cultural performances.</p>
+                        <p><b>Contact:</b> creativeclub@campus.edu</p>
+                    </details>
+                    <button class="club-button" onclick="chooseActivity('Creative Club Membership')">Join this club →</button>
+                </div>
+            </article>
+
+            <article class="club-card">
+                <img src="pics/sports-club.jpg" alt="Sports Club banner with a basketball, soccer ball, tennis ball, and other athletic equipment, promoting campus team activities in a bright, energetic style">
+                <div class="club-content">
+                    <span class="label label-gold">SPORTS CLUB</span>
+                    <h3>Sports Club</h3>
+                    <p>Team sports, fitness sessions and friendly matches for all skill levels.</p>
+                    <details>
+                        <summary>Club details</summary>
+                        <p><b>Activities:</b> Weekly training, friendly matches and fitness sessions.</p>
+                        <p><b>Contact:</b> sportsclub@campus.edu</p>
+                    </details>
+                    <button class="club-button" onclick="chooseActivity('Sports Club Membership')">Join this club →</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    </div>
+
+    <!-- Calendar section -->
+    <section class="section page-view" id="calendar">
+        <div class="section-heading">
+            <div>
+                <p class="tagline">PLAN AHEAD</p>
+                <h2>Upcoming <span>calendar</span></h2>
+                <p class="section-description">Every dated event on campus, in order.</p>
+            </div>
+            <span class="section-number"></span>
+        </div>
+        <div id="calendarList" class="registration-list"></div>
+    </section>
+
+    <!-- Registration section -->
+    <section class="register-section page-view" id="register">
+        <div class="register-intro">
+            <p class="tagline">YOUR NEXT STEP</p>
+            <h2>Ready to <span>join in?</span></h2>
+            <p>Fill in this simple form to register your interest in an event or student club.</p>
+            <div class="register-small-note">✦ &nbsp; It only takes a minute.</div>
+        </div>
+
+        <form id="joinForm">
+            <label for="studentName">Full name</label>
+            <input type="text" id="studentName" placeholder="Enter your full name" required>
+
+            <label for="studentEmail">Email address</label>
+            <input type="email" id="studentEmail" placeholder="Enter your email" required>
+
+            <label for="studentId">Student ID</label>
+            <input type="text" id="studentId" placeholder="Enter your student ID" required>
+
+            <label for="activity">Choose an activity</label>
+            <select id="activity" required>
+                <option value="">Select an activity</option>
+                <option>Google Cloud Hackathon</option>
+                <option>Meta X Scaler Hackathon</option>
+                <option>NVIDIA Hackathon</option>
+                <option>Get AI-Ready with Microsoft</option>
+                <option>AWS Cloud Starter Workshop</option>
+                <option>Python Starter Workshop</option>
+                <option>Code Club Membership</option>
+                <option>Creative Club Membership</option>
+                <option>Sports Club Membership</option>
+            </select>
+
+            <label class="checkbox-label"><input type="checkbox" id="confirmDetails" required> I confirm that the details I entered are correct.</label>
+            <button class="button button-primary form-button" type="submit">Submit registration <span>→</span></button>
+            <p id="formMessage" class="form-message"></p>
+        </form>
+    </section>
+
+    <!-- Registration confirmation list -->
+    <section class="my-registrations page-view" id="pass">
+        <div>
+            <p class="tagline">YOUR ENROLLED TICKETS</p>
+            <h2>My <span>Pass</span></h2>
+        </div>
+        <div class="pass-tabs"><button class="pass-tab active" onclick="renderPasses('active',this)">Active passes</button><button class="pass-tab" onclick="renderPasses('past',this)">Past registrations</button></div>
+        <div id="registrationList" class="registration-list"><p class="empty-message">Your passes will appear here after registration.</p></div>
+    </section>
+
+    <footer>
+        <a class="logo footer-logo" href="#home">Uni <span>Sphere</span></a>
+        <p>Discover. Participate. Belong.</p>
+        <small>© 2026 Uni Sphere · Student Club and Event Platform</small>
+    </footer>
+
+    <script src="script.js"></script>
+</div>
+</body>
+</html>
